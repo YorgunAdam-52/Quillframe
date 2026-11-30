@@ -2,9 +2,7 @@
 
 **A local-first campaign and encounter workspace for tabletop RPG game masters.**
 
-[English](#english) · [Türkçe](#türkçe) · [Project website](https://yorgunadam-52.github.io/Quillframe/) · [Report an issue](https://github.com/YorgunAdam-52/Quillframe/issues)
-
-> **Publication in progress / Yayın hazırlığında:** This repository currently contains project documentation. The full v2.3.0 application source is not uploaded yet; downloading the repository at this stage will not install Quillframe. / Uygulamanın v2.3.0 kaynak kodu henüz yüklenmedi; şu an depoyu indirmek kurulum için yeterli değildir.
+[English](#english) · [Türkçe](#türkçe) · [Project website](https://yorgunadam-52.github.io/Quillframe/)
 
 ## English
 
@@ -19,18 +17,23 @@ Quillframe keeps campaign notes, linked maps, documents, character sheets, initi
 - Open-folder Windows distribution: no ASAR packaging of application source files.
 
 ### Universal Bestiary
-- Optional SRD 2014 or SRD 2024 collection through Open5e, stored locally.
-- Import authorized JSON files or a direct public HTTPS JSON URL. No site crawling or automatic commercial library downloads.
-- Edit or remove custom packs. Back up `data/bestiary_packs/` separately from campaign backups.
-- The SRD source is CC BY 4.0; see third-party notices. User-supplied content is not automatically licensed or redistributed.
+- Open the Bestiary and expand External data sources. Download the SRD 2014 or SRD 2024 collection through Open5e (internet required once); the records are saved locally.
+- Import authorized JSON files or a direct public HTTPS JSON URL, with a unique pack ID. Supported formats: creature array, `monster`, `monsters`, `creatures`, `results` or a single complete statblock; unresolved `_copy` entries and duplicate names are rejected. No site crawling or automatic commercial library downloads.
+- Edit custom packs using the JSON editor; delete local packs when no longer needed. Imported packs are global, not included in campaign backups. Back up `data/bestiary_packs/` separately.
+- The SRD source is CC BY 4.0, see notices. User-supplied content is not automatically licensed or redistributed.
 
-### Getting started (Windows, after full source upload)
-1. Install Node.js LTS and Python 3.10+ with PATH enabled.
-2. Download or clone the complete source repository and extract it to a writable directory.
-3. Run `QUILLFRAME_HAZIRLA.bat`.
+### Getting started (Windows)
+1. Install Node.js LTS and a standard Python 3.10+ installation with PATH enabled.
+2. Download or clone this source repository. Extract it to a writable directory.
+3. Run `QUILLFRAME_HAZIRLA.bat`. It downloads Electron/PDF.js and builds the visible runtime folder.
 4. Run `READY_TO_SHARE\Quillframe\Quillframe.exe`.
 
-Back up your local data before updating. First preparation requires internet access. Online integrations depend on third-party availability and terms. Windows desktop testing and live SRD download verification remain outstanding.
+Your local `data/` directory holds campaign data; back it up before replacing an installation. The first build requires internet access. The core workspace runs locally; online integrations need internet access and are subject to third-party availability and terms. Do not publish campaign data or personal character files.
+
+### Languages and development
+The language selector in the top bar saves the preference in the local SQLite metadata and reloads the interface. Translation catalog: `app/i18n/catalog.json` and generated `catalog.js`. Marked UI strings are translated by `runtime.js`; campaign data is not translated. New UI strings should be added to the catalog and explicitly localized at the rendering boundary. See `docs/LOCALIZATION.md`.
+
+Run the synthetic regression tests with `node tests/core.test.cjs`, `node tests/character_import.test.cjs`, `node tests/dicephysics.test.cjs`, `node tests/studio_physics.test.cjs`, `node tests/diceui.test.cjs` and `python tests/backend_test.py`. Browser tests need Playwright and Chromium. Windows desktop testing is still required.
 
 ## Türkçe
 
@@ -41,20 +44,19 @@ Quillframe, oyun yöneticilerinin kampanya notlarını, katmanlı haritalarını
 - Karşılaşma, inisiyatif, negatif HP ve geçici HP takibi.
 - D&D Beyond ve doldurulabilir PDF karakter aktarımı; özel eşya ve aksiyonlar, ayrı saldırı sekmesi.
 - Fiziksel 3B zar, fareyle kavrama ve sallama, çarpışma sesleri ve Dice Studio.
-- Türkçe ve İngilizce arayüz; içerikler özgün dillerinde kalır. Çeviriler geliştirilmektedir.
-- Açık klasör yapısı ve yerel SQLite depolaması.
+- Türkçe ve İngilizce arayüz seçimi; dil tercihi kampanyadan bağımsız saklanır. Kaynak kitap içerikleri ve oyuncu notları çevrilmez. Arayüz çevirileri geliştirilmeye devam etmektedir.
+- Açık klasör yapısı: kaynak dosyaları ASAR içine paketlenmez.
 
 ### Yaratık arşivi
-Harici veri kaynakları bölümünden açık lisanslı SRD paketlerini veya kullanım hakkın olan JSON dosyalarını/doğrudan HTTPS JSON adreslerini aktarabilirsin. Otomatik ticari kitap indirme veya site taraması bulunmaz. `data/bestiary_packs/` klasörünü ayrıca yedekle.
+Harici veri kaynakları bölümünden SRD 2014/2024 paketini indir veya kullanım hakkın olan JSON dosyasını/doğrudan HTTPS JSON adresini aktar. Site taraması, hazır ticari kütüphane adresi ve otomatik ticari kitap indirme yoktur. Özel paketleri JSON editörüyle düzenleyebilirsin. Paketler kampanyadan bağımsızdır; `data/bestiary_packs/` klasörünü ayrıca yedekle.
 
-### Windows kurulumu (kaynak kodu yüklendikten sonra)
-1. Node.js LTS ve Python 3.10+ kur.
-2. Tam kaynak kodunu indirip yazılabilir bir klasöre çıkar.
+### Windows kurulumu
+1. Node.js LTS ve Python 3.10+ kurulu olmalı.
+2. Kaynak kodunu indirip yazılabilir bir klasöre çıkar.
 3. `QUILLFRAME_HAZIRLA.bat` dosyasını çalıştır.
 4. `READY_TO_SHARE\Quillframe\Quillframe.exe` dosyasını aç.
 
-Güncellemeden önce kişisel verilerini yedekle. İlk hazırlama için internet gerekir. Windows masaüstü ve canlı SRD indirme testleri henüz tamamlanmamıştır.
+Kampanyaların `data/` klasöründe kalır. Güncellemeden önce yedek al. İlk hazırlama için internet gerekir. Online entegrasyonlar üçüncü taraf servislerinin erişimine ve kullanım koşullarına tabidir.
 
-## License / Lisans
-
-[MIT](LICENSE) for Quillframe's original source and documentation. Third-party runtimes, services, trademarks and game content retain their own licenses and rights. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Not affiliated with Wizards of the Coast, D&D Beyond or Open5e. No commercial rulebook content or personal campaign documents are bundled.
+### Lisans / License
+MIT for Quillframe's original source and project documentation. Third-party runtimes, services, trademarks and game content retain their own licenses and rights. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Not affiliated with Wizards of the Coast, D&D Beyond, or Open5e. No commercial rulebook content or personal campaign documents are bundled.

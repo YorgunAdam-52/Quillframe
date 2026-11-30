@@ -1,0 +1,14 @@
+{
+  "name": "quillframe",
+  "version": "2.3.0",
+  "private": true,
+  "main": "main.js",
+  "description": "Quillframe open-folder desktop workspace",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38"
+  },
+  "license": "MIT"
+}

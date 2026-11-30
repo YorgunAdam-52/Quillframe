@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Quillframe v2.3.0 — Campaign & Encounter Workspace</title>
+
+<link rel="stylesheet" href="rc_shell.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="combat.css"></head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" id="qfBrandHome" title="Quillframe Ana Sayfa" data-qfi-title="336"><div class="sig"><img src="brand/quillframe-mark.png" alt="Quillframe"></div><div><h1>Quillframe</h1><small>Campaign & Encounter Workspace • Open Folder v2.3.0</small></div></div>
+    <div class="top-actions">
+      <label class="qfi-picker"><span data-qfi-language-label>Language / Dil</span> <select id="qfiLanguage" aria-label="Language / Dil"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+      <span id="serverStatus" class="status"> <!--qfi:0-->Masaüstü çekirdeği kontrol ediliyor…</span>
+      <span id="dataStoreStatus" class="status"> <!--qfi:1-->Veri hazırlanıyor…</span>
+      <button class="btn small blue" onclick="toggleDiceDrawer()"> <!--qfi:2-->Zar Log</button>
+      <button class="btn small" onclick="toggleFullscreen()"> <!--qfi:3-->Tam Ekran</button>
+      <button class="btn small" onclick="exportData()"> <!--qfi:4-->Yedekle</button>
+      <label class="btn small filebtn"> <!--qfi:5-->Yükle<input id="backupImport" type="file" accept=".json"></label>
+      <button class="btn small danger" onclick="openResetDialog()"> <!--qfi:6-->Sıfırla</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="screen"> <!--qfi:587-->DM Screen</button>
+    <button class="tab" data-view="bestiary"> <!--qfi:588-->Universal Bestiary</button>
+    <button class="tab" data-view="players"> <!--qfi:9-->Oyuncular</button>
+    <button class="tab" data-view="encounter"> <!--qfi:10-->Karşılaşma</button>
+  </nav>
+
+  <section id="view-screen" class="view active">
+    <div class="workspace-shell">
+      <div class="workspace-tabs">
+        <button class="btn small active" data-ws="graph" onclick="setWorkspaceTab('graph')"> <!--qfi:11-->Ana Harita</button>
+        <button class="btn small" data-ws="notes" onclick="setWorkspaceTab('notes')"> <!--qfi:12-->Kayıtlar</button>
+        <button class="btn small" data-ws="documents" onclick="setWorkspaceTab('documents')"> <!--qfi:13-->Belgeler</button>
+        <button class="btn small" data-ws="session" onclick="setWorkspaceTab('session')"> <!--qfi:14-->Oturum</button>
+        
+        <button class="btn small" data-ws="reference" onclick="setWorkspaceTab('reference')"> <!--qfi:15-->Referans</button>
+      </div>
+
+      <div id="ws-graph" class="workspace-pane active">
+        <div class="graph-layout">
+          <div class="card graph-tools">
+            <div class="card-title"><h2> <!--qfi:16-->Ana Bağlantı Haritası</h2><span class="badge"> <!--qfi:597-->Campaign Graph</span></div>
+            <div id="campaignKpi" class="campaign-kpi"></div>
+            <div class="focus-panel layer-jump-panel">
+              <div class="label"> <!--qfi:18-->Harita Katmanı</div>
+              <div class="row">
+                <select id="graphLayerSelect" class="grow" onchange="jumpGraphLayer(this.value)"><option value="root"> <!--qfi:11-->Ana Harita</option></select>
+                <button class="btn small" onclick="goParentGraph()"> <!--qfi:19-->↑ Üst</button>
+              </div>
+            </div>
+            <div class="focus-panel">
+              <div class="label"> <!--qfi:20-->Odak Dosyası / Soruşturma</div>
+              <div class="row">
+                <select id="graphFocusFile" class="grow" onchange="applyGraphSearch()"><option value=""> <!--qfi:21-->Tüm Kampanya</option></select>
+                <select id="graphFocusDepth" onchange="applyGraphSearch()"><option value="1">+1</option><option value="2" selected>+2</option><option value="3">+3</option><option value="9"> <!--qfi:22-->Tümü</option></select>
+              </div>
+              <button class="btn small accent" style="margin-top:6px" onclick="createFocusFile()"> <!--qfi:23-->+ Yeni Dosya</button>
+            </div>
+            <div class="graph-searchbox">
+              <div class="label"> <!--qfi:24-->Hızlı Arama</div>
+              <input id="graphSearch" class="field" placeholder="NPC, olay, belge, not..." data-qfi-placeholder="337" oninput="applyGraphSearch()">
+              <div class="row">
+                <select id="graphTypeFilter" onchange="applyGraphSearch()"><option value="ALL"> <!--qfi:25-->Tüm Türler</option><option>NPC</option><option> <!--qfi:26-->Mekân</option><option> <!--qfi:27-->Olay</option><option> <!--qfi:28-->Karar</option><option> <!--qfi:29-->İpucu</option><option> <!--qfi:30-->Görev</option><option> <!--qfi:31-->Organizasyon</option><option> <!--qfi:32-->Sır</option><option> <!--qfi:33-->Sonuç</option><option> <!--qfi:34-->Belge</option><option> <!--qfi:14-->Oturum</option><option> <!--qfi:35-->Dosya</option><option> <!--qfi:36-->Not</option></select>
+                <select id="graphStatusFilter" onchange="applyGraphSearch()"><option value="ALL"> <!--qfi:37-->Tüm Durumlar</option><option> <!--qfi:38-->Kanon</option><option> <!--qfi:39-->Taslak</option><option> <!--qfi:40-->Belirsiz</option></select>
+              </div>
+              <div class="row">
+                <select id="graphDepth"><option value="0"> <!--qfi:41-->Sadece eşleşen</option><option value="1" selected> <!--qfi:42-->+ 1 bağlantı</option><option value="2"> <!--qfi:43-->+ 2 bağlantı</option><option value="3"> <!--qfi:44-->+ 3 bağlantı</option></select>
+                <button class="btn small" onclick="clearGraphSearch()"> <!--qfi:45-->Temizle</button>
+                
+              </div>
+              <div id="graphSearchResults" class="graph-search-results"></div>
+            </div>
+            <div class="hr"></div>
+            <div class="label"> <!--qfi:46-->Görünüm</div>
+            <div class="toggles"><button id="graphNetworkBtn" class="active" onclick="setGraphMode('network')"> <!--qfi:47-->İlişki</button><button id="graphFlowBtn" onclick="setGraphMode('flow')"> <!--qfi:48-->Akış</button></div>
+            <div class="hr"></div>
+            <button class="btn small accent" onclick="createGraphNode()"> <!--qfi:49-->+ Kayıt / Düğüm</button>
+            <button class="btn small" onclick="beginGraphConnect()"> <!--qfi:50-->Bağlantı Kur</button>
+            <button class="btn small" onclick="autoLayoutGraph()"> <!--qfi:51-->Otomatik Düzen</button>
+            <div class="hr"></div>
+            <div class="muted small"> <!--qfi:52-->Notlar ve belgeler bu haritanın gerçek düğümleridir. Bir kaydı düzenlediğinde haritadaki aynı veri değişir.</div>
+            <div class="hr"></div>
+            <button class="btn small" onclick="exportGraphJson()"> <!--qfi:53-->JSON Dışa Aktar</button>
+            <button class="btn small" onclick="exportJsonCanvas()">JSON Canvas</button>
+            <label class="btn small filebtn"> <!--qfi:54-->JSON İçe Aktar<input id="graphImport" type="file" accept="application/json,.json,.canvas"></label><input id="graphFilePicker" type="file" multiple accept=".pdf,.txt,.md,.json,.png,.jpg,.jpeg,.webp,.doc,.docx" class="hidden">
+            <button class="btn small danger" onclick="clearGraph()"> <!--qfi:55-->Haritayı Temizle</button>
+            <div id="graphConnectStatus" class="muted small" style="margin-top:8px"></div>
+          </div>
+          <div class="card graph-card">
+            <div class="graph-mapbar"><div id="graphBreadcrumbs" class="graph-breadcrumbs"></div><div class="graph-map-actions"><input id="graphQuickSearch" class="field graph-quicksearch" placeholder="Haritada ara..." data-qfi-placeholder="338" oninput="syncGraphQuickSearch(this.value)"><span id="graphLayerBadge" class="graph-layer-badge"></span><button class="btn small" onclick="pickGraphFiles()"> <!--qfi:56-->📎 Dosya/Görsel</button><button class="btn small" onclick="qfFitGraph()"> <!--qfi:57-->⌗ Haritaya Sığdır</button><button id="graphFocusBtn" class="btn small accent" onclick="toggleGraphFocus()"> <!--qfi:58-->⛶ Tam Ekran</button><button class="btn small" onclick="goParentGraph()"> <!--qfi:59-->↑ Üst Harita</button></div></div>
+            <div id="graphViewport" class="graph-viewport">
+              <svg id="graphEdges" class="graph-edges"></svg>
+              <div id="graphNodes" class="graph-nodes"></div>
+              <div id="graphEmpty" class="graph-empty"> <!--qfi:60-->İlk NPC, not, belge veya olay kaydını ekle.</div><div id="graphDropHint" class="graph-drop-hint"> <!--qfi:61-->Dosya veya görselleri buraya bırak.<br><span class="small"> <!--qfi:62-->Boş alana bırakırsan harita düğümü olur; bir kaydın üstüne bırakırsan ek olarak bağlayabilirsin.</span></div>
+            </div>
+          </div>
+          <div class="card graph-inspector">
+            <div class="card-title"><h2> <!--qfi:63-->Kayıt Detayı</h2><span id="graphInspectorBadge" class="badge">—</span></div>
+            <div id="graphInspector" class="muted small"> <!--qfi:64-->Haritadan bir düğüme veya bağlantı etiketine tıkla.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ws-notes" class="workspace-pane">
+        <div class="workspace-grid notes-layout-v6">
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:65-->Kampanya Kayıtları</h2><button class="btn small accent" onclick="newWorkspaceNote()"> <!--qfi:66-->+ Kayıt</button></div>
+            <div class="row wrap" style="margin-bottom:8px">
+              <select id="noteFilter" onchange="renderWorkspaceNotes()"><option value="ALL"> <!--qfi:25-->Tüm Türler</option><option>NPC</option><option> <!--qfi:26-->Mekân</option><option> <!--qfi:29-->İpucu</option><option> <!--qfi:32-->Sır</option><option> <!--qfi:30-->Görev</option><option> <!--qfi:31-->Organizasyon</option><option> <!--qfi:27-->Olay</option><option> <!--qfi:67-->Fikir</option><option> <!--qfi:28-->Karar</option><option> <!--qfi:33-->Sonuç</option><option> <!--qfi:35-->Dosya</option><option> <!--qfi:36-->Not</option></select>
+              <input id="noteSearch" class="field grow" placeholder="Kayıtlarda ara..." data-qfi-placeholder="339" oninput="renderWorkspaceNotes()">
+            </div>
+            <div id="workspaceNoteList" class="workspace-note-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:68-->Seçili Kayıt</h2><span id="noteDetailBadge" class="badge">—</span></div>
+            <div id="workspaceNoteDetail" class="empty-detail"><div> <!--qfi:69-->Soldan bir kayıt seç veya yeni kayıt oluştur.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ws-documents" class="workspace-pane">
+        <div class="workspace-grid two">
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:70-->Kampanya Belgeleri</h2><span class="badge"> <!--qfi:71-->Haritaya otomatik eklenir</span></div>
+            <div class="row wrap">
+              <label class="btn small filebtn accent"> <!--qfi:72-->Belge Yükle<input id="workspaceDocUpload" type="file" multiple accept=".pdf,.txt,.md,.json,.png,.jpg,.jpeg,.webp,.doc,.docx" onchange="uploadWorkspaceDocuments([...this.files]);this.value=''"></label>
+              <button class="btn small" onclick="loadDocuments()"> <!--qfi:73-->Yenile</button>
+            </div>
+            <input id="documentSearch" class="field doc-search" placeholder="Belgelerde hızlı ara..." data-qfi-placeholder="340" oninput="renderDocumentList()">
+            <div class="muted small" style="margin-top:7px"> <!--qfi:74-->Belge Campaign Graph'a otomatik eklenir. TXT/MD/JSON/DOCX metin önizlemesi aranabilir. PDF ve görseller doğrudan açılabilir.</div>
+            <div class="hr"></div>
+            <div id="documentList" class="document-list"><div class="muted small"> <!--qfi:75-->Belgeler yükleniyor...</div></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:76-->Hızlı Linkler & Belge Notu</h2><button class="btn small" onclick="addWorkspaceLink()">+ Link</button></div>
+            <div id="workspaceLinks" class="sheet-list"></div>
+            <div class="hr"></div>
+            <div class="label"> <!--qfi:78-->Belge / hazırlık notları</div>
+            <textarea class="save tall-note" data-key="documentNotes" placeholder="Dosyalardaki önemli içerikler, hangi oturumda kullanılacağı, hazırlanacak materyaller..." data-qfi-placeholder="341"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="ws-session" class="workspace-pane">
+        <div class="workspace-grid two">
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:79-->Aktif Oturum</h2><span class="badge"> <!--qfi:659-->GM Workspace</span></div>
+            <div class="label"> <!--qfi:81-->Oturum / Bölüm</div><input class="field save" data-key="sessionName" placeholder="Örn. Şehir — Oturum 04" data-qfi-placeholder="342">
+            <div class="hr"></div>
+            <div class="clock"><div><div class="label"> <!--qfi:82-->Gün</div><input class="field save" data-key="day"></div><div><div class="label"> <!--qfi:83-->Saat</div><input class="field save" data-key="time"></div><div><div class="label"> <!--qfi:84-->Bölge</div><input class="field save" data-key="place"></div></div>
+            <div class="hr"></div>
+            <div class="label"> <!--qfi:85-->Bu oturumun amacı / ana çatışma</div><textarea class="save" data-key="sessionGoal" placeholder="Oyuncuların bu oturumda karşılaşacağı ana durum, amaç veya baskı..." data-qfi-placeholder="343"></textarea>
+            <button class="btn small accent session-map-btn" onclick="syncSessionNode()"> <!--qfi:86-->Haritada Oturum Kaydını Oluştur / Güncelle</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:87-->Canlı Oturum Notu</h2><div class="row"><span class="badge"> <!--qfi:88-->Oyun sırasında</span></div></div>
+            <textarea class="save tall-note" data-key="sceneNotes" placeholder="Oyuncu kararları, doğaçlama NPC isimleri, verilen sözler, önemli sonuçlar..." data-qfi-placeholder="344"></textarea>
+          </div>
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:89-->Geçen Oturum</h2><span class="badge"> <!--qfi:90-->Özet</span></div>
+            <textarea class="save" data-key="previousSession" placeholder="Geçen oturumda ne oldu? Açık kalan konular neler?" data-qfi-placeholder="345"></textarea>
+          </div>
+          <div class="card">
+            <div class="card-title"><h2> <!--qfi:91-->Sonraki Oturum</h2><div class="row"><span class="badge"> <!--qfi:92-->Hazırlık</span></div></div>
+            <textarea class="save" data-key="nextSession" placeholder="Bir sonraki oturuma hazırlanacak sahneler, NPC'ler, encounterlar, belgeler..." data-qfi-placeholder="346"></textarea>
+          </div>
+        </div>
+      </div>
+
+            <div id="ws-reference" class="workspace-pane">
+        <div class="workspace-grid three">
+          <div class="card"><div class="card-title"><h2> <!--qfi:93-->DC Hızlı Referans</h2><span class="badge">5e</span></div><div class="dcgrid"><div class="dc"><b>5</b><span> <!--qfi:94-->Çok Kolay</span></div><div class="dc"><b>10</b><span> <!--qfi:95-->Kolay</span></div><div class="dc"><b>15</b><span> <!--qfi:96-->Orta</span></div><div class="dc"><b>20</b><span> <!--qfi:97-->Zor</span></div><div class="dc"><b>25</b><span> <!--qfi:98-->Çok Zor</span></div><div class="dc"><b>30</b><span> <!--qfi:99-->Neredeyse İmkânsız</span></div></div></div>
+          <div class="card"><div class="card-title"><h2> <!--qfi:1154-->Combat Hatırlatıcı</h2><span class="badge">5.5</span></div><div class="reference-list"><b> <!--qfi:680-->Cover</b><span> <!--qfi:102-->Half +2 AC/DEX Save • Three-Quarters +5 • Total Cover hedeflenemez.</span><b> <!--qfi:682-->Concentration</b><span> <!--qfi:104-->Hasarda CON Save: DC 10 veya alınan hasarın yarısı; yüksek olan.</span><b> <!--qfi:684-->Help</b><span> <!--qfi:106-->Uygun eylem/skill için müttefike Advantage sağlayabilir.</span><b> <!--qfi:686-->Ready</b><span> <!--qfi:108-->Tetikleyici tanımla; gerçekleşince Reaction ile hazır eylemi uygula.</span></div></div>
+          <div class="card"><div class="card-title"><h2> <!--qfi:109-->Hızlı Kaynaklar</h2><span class="badge">Web</span></div><div class="sheet-list"><a class="sheet-item" href="https://www.dndbeyond.com/characters" target="_blank" rel="noopener"><b>D&D Beyond</b><span class="meta"> <!--qfi:112-->Karakterler</span></a></div></div>
+          <div class="card" style="grid-column:1/-1"><div class="card-title"><h2> <!--qfi:113-->Kendi Referans Notların</h2><span class="badge"> <!--qfi:114-->Kaydedilir</span></div><textarea class="save tall-note" data-key="referenceNotes" placeholder="Ev kuralları, evrene özel kurallar, sık unuttuğun mekanikler..." data-qfi-placeholder="347"></textarea></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-bestiary" class="view">
+    <div class="bestiary-grid">
+      <div class="card sticky-panel">
+        <div class="card-title"><h2> <!--qfi:588-->Universal Bestiary</h2><span id="bestStatus" class="badge"> <!--qfi:115-->Hazırlanıyor</span></div>
+        <div class="source-row"><select id="sourceSelect"><option value="ALL"> <!--qfi:116-->ALL — Tüm Bestiary</option><option value="" disabled> <!--qfi:117-->Kaynaklar yükleniyor…</option></select><input id="monsterSearch" class="field" placeholder="Yaratık ara…" data-qfi-placeholder="348" oninput="searchMonsters()"><button class="btn accent" onclick="loadSelectedSource()"> <!--qfi:5-->Yükle</button></div>
+        <details style="margin:10px 0"><summary id="ubTitle" style="cursor:pointer">Harici veri kaynakları</summary>
+          <div id="ubPanel" style="display:grid;gap:8px;margin-top:8px">
+            <div id="ubLicense" class="small muted"></div>
+            <div class="row" style="flex-wrap:wrap"><button class="btn" id="ub2014">SRD 2014</button><button class="btn" id="ub2024">SRD 2024</button></div>
+            <input id="ubCode" class="field" placeholder="Pack ID (e.g. homebrew)"><input id="ubName" class="field" placeholder="Pack name">
+            <input id="ubFile" type="file" accept=".json,application/json" class="field">
+            <input id="ubUrl" class="field" type="url" placeholder="https://…/creatures.json">
+            <textarea id="ubJson" class="field" rows="5" placeholder="JSON"></textarea>
+            <label class="small"><input id="ubRights" type="checkbox"> <span id="ubRightsLabel"></span></label>
+            <label class="small"><input id="ubReplace" type="checkbox"> <span id="ubReplaceLabel"></span></label>
+            <div class="row" style="flex-wrap:wrap"><button class="btn" id="ubTemplate"></button><button class="btn" id="ubEdit"></button><button class="btn accent" id="ubImport"></button><button class="btn" id="ubDelete"></button></div>
+            <div id="ubMessage" class="small" role="status"></div>
+          </div>
+        </details>
+        <div id="monsterResults" class="search-results"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2> <!--qfi:120-->Seçili Statblock</h2><span class="badge"> <!--qfi:121-->Tıklanabilir Zarlar</span></div>
+        <div id="bestiaryDetail" class="empty-detail"><div><b> <!--qfi:122-->Bir yaratık seç.</b><br><span class="small"> <!--qfi:123-->Ability Check, Save, Skill, Attack ve Damage zarlarını statblock üzerinden doğrudan atabilirsin.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-players" class="view">
+    <div class="player-grid">
+      <div class="col">
+        <div class="card">
+          <div class="card-title"><h2> <!--qfi:124-->Karakter İçe Aktarma</h2><button class="btn small" onclick="newManualCharacter()"> <!--qfi:125-->+ Manuel</button></div>
+          <div class="label"> <!--qfi:126-->D&D Beyond karakter linki veya ID</div>
+          <div class="import-grid"><input id="ddbInput" class="field" placeholder="https://www.dndbeyond.com/characters/123456789/..."><button class="btn accent" onclick="importDdbLink()"> <!--qfi:127-->Aktar</button></div>
+          <div id="ddbMsg" class="small muted" style="margin-top:5px"> <!--qfi:128-->Public karakterlerde doğrudan aktarım dener. Başarısız olursa PDF/JSON kullanabilirsin.</div>
+          <div class="import-actions"><label class="btn small filebtn"> <!--qfi:129-->Karakter PDF<input id="pdfInput" type="file" accept="application/pdf,.pdf"></label><label class="btn small filebtn">DDB JSON<input id="ddbJsonFile" type="file" accept="application/json,.json"></label><button class="btn small" onclick="openJsonPaste()"> <!--qfi:130-->JSON Yapıştır</button><button class="btn small" onclick="openDdbJsonPage()"> <!--qfi:131-->Beyond JSON Sayfası</button></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2> <!--qfi:9-->Oyuncular</h2><button class="btn small good" onclick="addPartyToEncounter()"> <!--qfi:132-->Partiyi Karşılaşmaya Ekle</button></div>
+          <div id="partyList"></div>
+        </div>
+      </div>
+      <div class="card player-detail">
+        <div class="card-title"><h2> <!--qfi:133-->Karakter Detayı</h2><span class="badge"> <!--qfi:134-->DM Özeti</span></div>
+        <div id="playerDetail" class="empty-detail"><div> <!--qfi:135-->Soldan bir karakter seç.<br><span class="small"> <!--qfi:136-->Ability Check/Save zarlarını buradan da atabilirsin.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-encounter" class="view">
+    <div class="encounter-shell">
+      <div class="card encounter-list-card">
+        <div class="roundboard"><div><div class="label"> <!--qfi:137-->Tur Sayacı</div><div class="roundline"><button class="iconbtn" onclick="changeRound(-1)">−</button><strong id="encRound">ROUND 1</strong><button class="iconbtn" onclick="changeRound(1)">+</button></div><div id="encTurnName" class="muted small"> <!--qfi:138-->Henüz aktif sıra yok</div></div><span id="encCount" class="badge">0 combatant</span></div>
+        <div class="enc-toolbar"><button class="btn small accent" onclick="rollEncounterInitiative()"> <!--qfi:139-->Düşman Init At</button><button class="btn small" onclick="previousTurn()"> <!--qfi:140-->← Önceki</button><button class="btn small" onclick="nextTurn()"> <!--qfi:141-->Sonraki →</button><button class="btn small good" onclick="addPartyToEncounter()"> <!--qfi:142-->Partiyi Ekle</button><button class="btn small danger" onclick="clearEncounter()"> <!--qfi:45-->Temizle</button></div>
+        <div class="hr"></div>
+        <div id="encounterList" class="encounter-list"><div class="muted small"> <!--qfi:143-->Bestiary'den yaratık eklediğinde burada görünür.</div></div>
+      </div>
+      <div class="card encounter-detail-card">
+        <div class="card-title"><h2> <!--qfi:1153-->Seçili Combatant</h2><span id="encSelectedBadge" class="badge">—</span></div>
+        <div id="encounterDetail" class="encounter-detail-placeholder"><div> <!--qfi:145-->Soldan bir combatant seç.<br><span class="small"> <!--qfi:146-->Yaratığın statblock'u ve tıklanabilir zarları burada açılır.</span></div></div>
+      </div>
+      <div class="encounter-side">
+        <div class="card encounter-utility-card">
+          <div class="card-title"><h2>Encounter Araçları</h2><span class="badge"> <!--qfi:148-->Canlı</span></div>
+          <div class="timer-box">
+            <div class="row" style="justify-content:space-between"><div><div class="label"> <!--qfi:727-->Timer</div><div id="encTimerDisplay" class="timer-display">00:00:00</div></div><select id="encTimerMode" onchange="setTimerMode(this.value)"><option value="stopwatch"> <!--qfi:150-->Kronometre</option><option value="countdown"> <!--qfi:151-->Geri Sayım</option></select></div>
+            <div id="countdownInputs" class="row hidden" style="margin-top:6px"><input id="countdownMinutes" class="field" type="number" min="0" value="10" placeholder="Dakika" data-qfi-placeholder="349"><span class="muted small"> <!--qfi:152-->dakika</span></div>
+            <div class="row wrap" style="margin-top:7px"><button class="btn small good" onclick="timerStart()"> <!--qfi:153-->▶ Başlat</button><button class="btn small" onclick="timerPause()"> <!--qfi:154-->⏸ Duraklat</button><button class="btn small danger" onclick="timerReset()"> <!--qfi:155-->↺ Sıfırla</button></div>
+          </div>
+          <div class="hr"></div>
+          <div class="label"> <!--qfi:156-->Hızlı Zar</div>
+          <div class="row" style="margin-bottom:6px"><div class="grow"><div class="label"> <!--qfi:735-->Modifier</div><input id="encRollMod" class="field" type="number" value="0"></div><div style="width:80px"><div class="label"> <!--qfi:158-->Adet</div><input id="encRollCount" class="field" type="number" min="1" max="40" value="1"></div></div>
+          <div class="dice encounter-dice"><button class="die" onclick="encQuickRoll(4)">d4</button><button class="die" onclick="encQuickRoll(6)">d6</button><button class="die" onclick="encQuickRoll(8)">d8</button><button class="die" onclick="encQuickRoll(10)">d10</button><button class="die" onclick="encQuickRoll(12)">d12</button><button class="die" onclick="encQuickRoll(20)">d20</button><button class="die" onclick="encQuickRoll(100)">d100</button><button class="die" onclick="encCustomRoll()"> <!--qfi:159-->Özel</button></div>
+          <div id="encQuickResult" class="result" style="margin-top:7px"><span class="muted small"> <!--qfi:160-->Sonuç burada görünür ve loga kaydolur.</span></div>
+        </div>
+        <div class="card encounter-log-card">
+          <div class="card-title"><h2> <!--qfi:2-->Zar Log</h2><button class="btn small danger" onclick="clearDiceLog()"> <!--qfi:45-->Temizle</button></div>
+          <div class="log-controls"><button class="btn small" id="encNormal" onclick="setRollMode('normal')">Normal</button><button class="btn small" id="encAdv" onclick="setRollMode('adv')"> <!--qfi:161-->Avantaj</button><button class="btn small" id="encDis" onclick="setRollMode('dis')"> <!--qfi:162-->Dezavantaj</button></div>
+          <div id="encounterDiceLog" class="log-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Quillframe v2.3.0 • Campaign & Encounter Workspace • Native Desktop</div>
+</div>
+
+<div id="diceDrawer" class="drawer">
+  <div class="card-title"><h2> <!--qfi:2-->Zar Log</h2><div class="row"><button class="btn small danger" onclick="clearDiceLog()"> <!--qfi:45-->Temizle</button><button class="iconbtn" onclick="toggleDiceDrawer(false)">×</button></div></div>
+  <div class="log-controls"><button class="btn small" id="drawNormal" onclick="setRollMode('normal')">Normal</button><button class="btn small" id="drawAdv" onclick="setRollMode('adv')"> <!--qfi:161-->Avantaj</button><button class="btn small" id="drawDis" onclick="setRollMode('dis')"> <!--qfi:162-->Dezavantaj</button></div>
+  <div id="drawerDiceLog" class="log-list"></div>
+</div>
+
+<div id="nodeReader" class="reader-overlay hidden"><div class="reader-shell"><div class="reader-head"><div><h2 id="readerTitle"> <!--qfi:163-->Kayıt</h2><div id="readerSubtitle" class="reader-sub"></div></div><div class="row wrap"><button id="readerEditBtn" class="btn small" onclick="setReaderMode('edit')"> <!--qfi:164-->Düzenle</button><button class="iconbtn" onclick="closeNodeReader()">×</button></div></div><div id="readerBody" class="reader-body"></div></div></div>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle"> <!--qfi:165-->Detay</h3><button class="iconbtn" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<script src="i18n/catalog.js"></script>
+<script src="i18n/runtime.js"></script>
+<script src="pdf_loader.js"></script>
+<script src="desktop_bootstrap.js"></script>
+<script src="datastore.js"></script>
+<script src="main.js"></script>
+<script src="combat.js"></script>
+<script src="character_import.js"></script>
+<script src="dicephysics.js"></script>
+<script src="dice_assets/presets.js"></script>
+<script src="dice_studio.js"></script>
+<script src="dice3d.js"></script>
+<script src="boot.js"></script>
+<script src="rc_shell.js"></script>
+<script src="brand_polish.js"></script>
+<script src="universal_bestiary.js"></script>
+</body>
+</html>
