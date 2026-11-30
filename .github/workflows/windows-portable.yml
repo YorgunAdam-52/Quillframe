@@ -1,0 +1,135 @@
+name: Windows portable build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'backend/**'
+      - 'tests/**'
+      - 'scripts/verify_portable.py'
+      - 'build_portable.py'
+      - 'main.js'
+      - 'package.json'
+      - 'LICENSE.txt'
+      - 'THIRD_PARTY_NOTICES.txt'
+      - 'README_TR.txt'
+      - '.github/workflows/windows-portable.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quillframe-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      PYTHONUTF8: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: ''
+      ELECTRON_RUN_AS_NODE: ''
+      ELECTRON_OVERRIDE_DIST_PATH: ''
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Read application version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid version: $version" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Run regression tests
+        shell: pwsh
+        run: |
+          foreach ($test in @('core','character_import','dicephysics','studio_physics','diceui')) {
+            node "tests/$test.test.cjs"
+            if ($LASTEXITCODE -ne 0) { throw "Failed: $test" }
+          }
+          python tests/backend_test.py
+          if ($LASTEXITCODE -ne 0) { throw 'Backend tests failed' }
+          python tests/localization_backend.py
+          if ($LASTEXITCODE -ne 0) { throw 'Localization test failed' }
+      - name: Install Electron and PDF.js
+        shell: pwsh
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund electron@45.5.0
+          if ($LASTEXITCODE -ne 0) { throw 'npm install failed' }
+          if (!(Test-Path 'node_modules/electron/dist/electron.exe')) {
+            if (Test-Path 'node_modules/.bin/install-electron.cmd') {
+              & 'node_modules/.bin/install-electron.cmd'
+            } elseif (Test-Path 'node_modules/electron/install.js') {
+              node node_modules/electron/install.js
+            }
+          }
+          if (!(Test-Path 'node_modules/electron/dist/electron.exe')) { throw 'Electron binary missing' }
+          if (!(Test-Path 'node_modules/pdfjs-dist/build/pdf.min.mjs')) { throw 'PDF.js missing' }
+      - name: Build open-folder portable application
+        shell: pwsh
+        run: python -u build_portable.py
+      - name: Verify packaged runtime and local backend
+        shell: pwsh
+        run: python scripts/verify_portable.py
+      - name: Create ZIP and SHA-256 checksum
+        shell: pwsh
+        env:
+          QF_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          $name = "Quillframe-v$env:QF_VERSION-Windows-x64-Portable"
+          python -c "import shutil,sys; shutil.make_archive('dist/'+sys.argv[1], 'zip', 'READY_TO_SHARE', 'Quillframe')" $name
+          if ($LASTEXITCODE -ne 0) { throw 'ZIP creation failed' }
+          $zip = "dist/$name.zip"
+          $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+          "$hash  $name.zip" | Set-Content -Encoding ascii "dist/$name.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quillframe-windows-x64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: quillframe-windows-x64
+          path: dist
+      - name: Publish a new version as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          QF_VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$QF_VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag $tag already exists without a release; inspect it before publishing."
+            exit 1
+          fi
+          gh release create "$tag" dist/*.zip dist/*.sha256 --target "$GITHUB_SHA" --title "Quillframe $tag - Windows x64 Preview" --prerelease --notes "Windows x64 portable ZIP. Extract the entire Quillframe folder and run Quillframe.exe. No Node.js or Python installation required. Keep the data folder backed up. Automated regression and packaged backend checks passed; interactive Windows desktop testing is still pending. Unsigned preview build. / ZIP dosyasini tamamen cikartip Quillframe.exe dosyasini acin. data klasorunu yedekleyin. Imzasiz on surum."

@@ -22,7 +22,12 @@ Quillframe keeps campaign notes, linked maps, documents, character sheets, initi
 - Edit custom packs using the JSON editor; delete local packs when no longer needed. Imported packs are global, not included in campaign backups. Back up `data/bestiary_packs/` separately.
 - The SRD source is CC BY 4.0, see notices. User-supplied content is not automatically licensed or redistributed.
 
-### Getting started (Windows)
+### Windows portable preview
+[Windows builds and releases](https://github.com/YorgunAdam-52/Quillframe/releases) · [Build status](https://github.com/YorgunAdam-52/Quillframe/actions/workflows/windows-portable.yml)
+
+When a Windows x64 preview is available, download the portable ZIP (not the source ZIP), extract the entire folder, and run `Quillframe.exe`. Node.js and Python are bundled. The preview is unsigned; automated checks do not replace interactive Windows testing. Back up `data/` before upgrading.
+
+### Getting started from source (Windows)
 1. Install Node.js LTS and a standard Python 3.10+ installation with PATH enabled.
 2. Download or clone this source repository. Extract it to a writable directory.
 3. Run `QUILLFRAME_HAZIRLA.bat`. It downloads Electron/PDF.js and builds the visible runtime folder.
@@ -50,7 +55,12 @@ Quillframe, oyun yöneticilerinin kampanya notlarını, katmanlı haritalarını
 ### Yaratık arşivi
 Harici veri kaynakları bölümünden SRD 2014/2024 paketini indir veya kullanım hakkın olan JSON dosyasını/doğrudan HTTPS JSON adresini aktar. Site taraması, hazır ticari kütüphane adresi ve otomatik ticari kitap indirme yoktur. Özel paketleri JSON editörüyle düzenleyebilirsin. Paketler kampanyadan bağımsızdır; `data/bestiary_packs/` klasörünü ayrıca yedekle.
 
-### Windows kurulumu
+### Hazır Windows ön sürümü
+[Windows indirmeleri](https://github.com/YorgunAdam-52/Quillframe/releases) · [Derleme durumu](https://github.com/YorgunAdam-52/Quillframe/actions/workflows/windows-portable.yml)
+
+Hazır Windows x64 ön sürümü yayımlandığında portable ZIP dosyasını indir, klasörün tamamını çıkar ve `Quillframe.exe` dosyasını aç. Node.js ve Python pakete dahildir. Ön sürüm imzasızdır; otomatik testler etkileşimli Windows testinin yerini tutmaz. Güncellemeden önce `data/` klasörünü yedekle.
+
+### Kaynaktan Windows kurulumu
 1. Node.js LTS ve Python 3.10+ kurulu olmalı.
 2. Kaynak kodunu indirip yazılabilir bir klasöre çıkar.
 3. `QUILLFRAME_HAZIRLA.bat` dosyasını çalıştır.
