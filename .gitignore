@@ -1,0 +1,25 @@
+# Local campaign content and credentials must never be committed.
+data/
+READY_TO_SHARE/
+node_modules/
+app/vendor/
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite*
+*.qframe
+*.pdf
+*.docx
+*.zip
+*.rar
+*.log
+HAZIRLAMA_LOG.txt
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+bestiary_packs/
+cache/

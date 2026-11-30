@@ -1,0 +1,10 @@
+QUILLFRAME 2.3.0 — THIRD-PARTY NOTICES
+Quillframe original source is MIT-licensed; this does not relicense third-party materials.
+Electron / Chromium / Node.js: runtime licenses are included with the downloaded Electron distribution (LICENSE and LICENSES.chromium.html).
+Python: PSF license and bundled component notices are distributed with the runtime.
+PDF.js (pdfjs-dist): Apache-2.0; license is copied to resources/app/app/vendor during preparation.
+SQLite: public domain.
+D&D Beyond and Open5e are separate third-party services/data sources; access, availability and rights may vary. Quillframe is not affiliated with or endorsed by their owners. No commercial rulebook library is included in the source repository.
+Dungeons & Dragons and related trademarks belong to their respective owners.
+
+SRD imports (not bundled): Imported SRD 5.1 and SRD 5.2 materials are based on the System Reference Document 5.1 and System Reference Document 5.2 by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRDs are licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode). Data retrieved from Open5e (https://open5e.com/) is adapted to Quillframe statblocks, with clickable dice tags. The exact revision of the Open5e 2024 dataset is not independently verified. No endorsement implied. User-supplied packs retain their respective rights.
