@@ -24,3 +24,6 @@ Thumbs.db
 
 bestiary_packs/
 cache/
+
+# Generated release artifacts
+dist/

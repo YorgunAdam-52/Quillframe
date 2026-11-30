@@ -1,10 +1,14 @@
 # Changelog
 
-## v2.3.0 — Universal Bestiary (prepared for publication)
+## Unreleased — Repository maintenance
+- Organized developer scripts and documentation; removed one-time publishing helper and duplicate source license.
+- Updated CI paths and installation guides. The published v2.3.0 preview remains unchanged.
+
+## v2.3.0 — Universal Bestiary (Windows preview)
 - Optional SRD sources and authorized local/HTTPS JSON imports.
 - Removed default commercial compendium endpoints.
 - Preserved bilingual UI, character imports, attacks, encounter tools and Dice Studio.
-- Live source downloads and Windows desktop verification remain outstanding.
+- Windows x64 portable preview published through GitHub Actions; live source downloads and interactive Windows desktop verification remain outstanding.
 
 ## v2.2.0 — Bilingual & Open Source
 - Turkish and English UI, persistent language preference, open-folder distribution.

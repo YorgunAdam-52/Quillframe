@@ -1,4 +1,17 @@
+<p align="center">
+  <img src="docs/assets/quillframe-mark.png" alt="Quillframe logo" width="120">
+</p>
+
 # Quillframe
+
+[![Windows build](https://github.com/YorgunAdam-52/Quillframe/actions/workflows/windows-portable.yml/badge.svg)](https://github.com/YorgunAdam-52/Quillframe/actions/workflows/windows-portable.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
+
+**[Download Windows v2.3.0 (preview)](https://github.com/YorgunAdam-52/Quillframe/releases/download/v2.3.0/Quillframe-v2.3.0-Windows-x64-Portable.zip)** · **[Windows Releases](https://github.com/YorgunAdam-52/Quillframe/releases)**
+
+**[Windows v2.3.0 ön sürümünü indir](https://github.com/YorgunAdam-52/Quillframe/releases/download/v2.3.0/Quillframe-v2.3.0-Windows-x64-Portable.zip)**
+
+[Installation](docs/INSTALLATION.md) · [Türkçe kurulum](docs/INSTALLATION_TR.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md) · [Test report](docs/TEST_REPORT.md)
 
 **A local-first campaign and encounter workspace for tabletop RPG game masters.**
 
@@ -25,12 +38,12 @@ Quillframe keeps campaign notes, linked maps, documents, character sheets, initi
 ### Windows portable preview
 [Windows builds and releases](https://github.com/YorgunAdam-52/Quillframe/releases) · [Build status](https://github.com/YorgunAdam-52/Quillframe/actions/workflows/windows-portable.yml)
 
-When a Windows x64 preview is available, download the portable ZIP (not the source ZIP), extract the entire folder, and run `Quillframe.exe`. Node.js and Python are bundled. The preview is unsigned; automated checks do not replace interactive Windows testing. Back up `data/` before upgrading.
+For Windows x64, download the portable ZIP (not the source ZIP), extract the entire folder, and run `Quillframe.exe`. Node.js and Python are bundled. The preview is unsigned; automated checks do not replace interactive Windows testing. Back up `data/` before upgrading.
 
 ### Getting started from source (Windows)
 1. Install Node.js LTS and a standard Python 3.10+ installation with PATH enabled.
 2. Download or clone this source repository. Extract it to a writable directory.
-3. Run `QUILLFRAME_HAZIRLA.bat`. It downloads Electron/PDF.js and builds the visible runtime folder.
+3. Run `scripts/build_windows.bat`. It downloads Electron/PDF.js and builds the visible runtime folder.
 4. Run `READY_TO_SHARE\Quillframe\Quillframe.exe`.
 
 Your local `data/` directory holds campaign data; back it up before replacing an installation. The first build requires internet access. The core workspace runs locally; online integrations need internet access and are subject to third-party availability and terms. Do not publish campaign data or personal character files.
@@ -58,12 +71,12 @@ Harici veri kaynakları bölümünden SRD 2014/2024 paketini indir veya kullanı
 ### Hazır Windows ön sürümü
 [Windows indirmeleri](https://github.com/YorgunAdam-52/Quillframe/releases) · [Derleme durumu](https://github.com/YorgunAdam-52/Quillframe/actions/workflows/windows-portable.yml)
 
-Hazır Windows x64 ön sürümü yayımlandığında portable ZIP dosyasını indir, klasörün tamamını çıkar ve `Quillframe.exe` dosyasını aç. Node.js ve Python pakete dahildir. Ön sürüm imzasızdır; otomatik testler etkileşimli Windows testinin yerini tutmaz. Güncellemeden önce `data/` klasörünü yedekle.
+Windows x64 portable ön sürüm ZIP dosyasını indir, klasörün tamamını çıkar ve `Quillframe.exe` dosyasını aç. Node.js ve Python pakete dahildir. Ön sürüm imzasızdır; otomatik testler etkileşimli Windows testinin yerini tutmaz. Güncellemeden önce `data/` klasörünü yedekle.
 
 ### Kaynaktan Windows kurulumu
 1. Node.js LTS ve Python 3.10+ kurulu olmalı.
 2. Kaynak kodunu indirip yazılabilir bir klasöre çıkar.
-3. `QUILLFRAME_HAZIRLA.bat` dosyasını çalıştır.
+3. `scripts/build_windows.bat` dosyasını çalıştır.
 4. `READY_TO_SHARE\Quillframe\Quillframe.exe` dosyasını aç.
 
 Kampanyaların `data/` klasöründe kalır. Güncellemeden önce yedek al. İlk hazırlama için internet gerekir. Online entegrasyonlar üçüncü taraf servislerinin erişimine ve kullanım koşullarına tabidir.

@@ -12,7 +12,7 @@ Back up data/ before updating. Extract the new version in a separate folder.
 This unsigned preview still needs interactive Windows desktop testing.
 
 Kaynak kodundan hazırlama / Source build: install Node.js LTS and Python 3.10+,
-then run QUILLFRAME_HAZIRLA.bat.
+then run scripts/build_windows.bat.
 Language preference: Türkçe / English; imported content retains its language.
 MIT license for original Quillframe source. Third-party notices in resources/app.
 https://github.com/YorgunAdam-52/Quillframe

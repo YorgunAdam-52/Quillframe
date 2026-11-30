@@ -7,13 +7,12 @@ on:
       - 'app/**'
       - 'backend/**'
       - 'tests/**'
-      - 'scripts/verify_portable.py'
-      - 'build_portable.py'
+      - 'scripts/**'
       - 'main.js'
       - 'package.json'
-      - 'LICENSE.txt'
+      - 'LICENSE'
       - 'THIRD_PARTY_NOTICES.txt'
-      - 'README_TR.txt'
+      - 'docs/PORTABLE_README.txt'
       - '.github/workflows/windows-portable.yml'
   workflow_dispatch:
 
@@ -80,7 +79,7 @@ jobs:
           if (!(Test-Path 'node_modules/pdfjs-dist/build/pdf.min.mjs')) { throw 'PDF.js missing' }
       - name: Build open-folder portable application
         shell: pwsh
-        run: python -u build_portable.py
+        run: python -u scripts/build_portable.py
       - name: Verify packaged runtime and local backend
         shell: pwsh
         run: python scripts/verify_portable.py
